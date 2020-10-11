@@ -14,6 +14,8 @@ The normal code flow in platform initialization is in the following order.
 1. Runtime
 1. Afterlife
 
+![](https://i.imgur.com/9bDyREo.png)
+
 <br>
 
 **Defined Boot modes:**  
