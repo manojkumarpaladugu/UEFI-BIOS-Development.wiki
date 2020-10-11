@@ -1,10 +1,12 @@
-**Introduction:**
-The PEI foundation is unaware the system boot pat. Only PEIMs know the boot mode and takes appropriate actions based on the boot mode.
-To implement this each PEIM has the ability to change the boot mode using PeiService SetBootMode().
+**Introduction:**  
+The PEI foundation is unaware the system boot pat. Only PEIMs know the boot mode and takes appropriate actions based on the boot mode.  
+To implement this each PEIM has the ability to change the boot mode using PeiService SetBootMode().  
 Change in boot mode doesn’t influence the order of PEIMs dispatched.
 
-**Code Flow:**
-The normal code flow in platform initialization is in the following order
+<br>
+
+**Code Flow:**  
+The normal code flow in platform initialization is in the following order.
 1. SEC
 1. PEI
 1. DXE
@@ -12,10 +14,14 @@ The normal code flow in platform initialization is in the following order
 1. Runtime
 1. Afterlife
 
-**Defined Boot modes:**
+<br>
+
+**Defined Boot modes:**  
 The list of possible boot modes is defined in GetBootMode() function.
 
-**Priority of Boot Paths:**
+<br>
+
+**Priority of Boot Paths:**  
 Within a given PEIM, the priority of the boot mode is from highest to lowest.
 1. BOOT_IN_RECOVERY_MODE
 1. BOOT_ON_FLASH_UPDATE
@@ -28,9 +34,12 @@ Within a given PEIM, the priority of the boot mode is from highest to lowest.
 1. BOOT_ON_S4_RESUME
 1. BOOT_ON_S5_RESUME
 1. BOOT_ON_S2_RESUME
-The boot modes listed above are defined in PEI services SetBootMode().
 
-**Reset Boot Paths:**
+   The boot modes listed above are defined in PEI services SetBootMode().
+
+<br>
+
+**Reset Boot Paths:**  
 1. Intel Itanium Processor Reset:
 The internal microcode on the processor silicon, which starts up at PowerGood reset, finds the first layer of processor abstraction code (called PAL-A) located in the BFV. If the authentication of PAL-A passes, then invokes next layer PAL-B.
 1. Non-Power-On Reset:
@@ -39,10 +48,11 @@ Non-power-on reset can occur for many reasons. Some PEI and DXE services reset a
    1. Resetting hardware to complete chipset initialization
    1. Responding to catastrophic failure
 
-**Normal Boot Path:**
-1. Basic G0 to S0 and S0 variation boot paths:
-S0 boot path is boot with full configuration. This setting informs all PEIMs to do full configuration.
+<br>
 
+**Normal Boot Path:**  
+1. Basic G0 to S0 and S0 variation boot paths:
+S0 boot path is boot with full configuration. This setting informs all PEIMs to do full configuration.  
    Other supported booth paths:
    1. Boot with minimal configuration
    1. Boot assuming no configuration changes
@@ -51,10 +61,12 @@ S0 boot path is boot with full configuration. This setting informs all PEIMs to 
 1. S-State boot paths:
    1. S3 (Suspend to RAM):
 Must take extra care to preserve/restore system RAM and critical hardware, assumes previous settings are valid.
-   1. S4 (Suspend to Disk)
+   1. S4 (Suspend to Disk):
 It is similar to S5, platform completely initializes, assumes previous settings are valid.
-   1. S5 (Soft off)
+   1. S5 (Soft off):
 Platform initializes completely, can’t assume previous settings are valid.
 
-Recovery Paths:
+<br>
+
+**Recovery Paths:**  
 All the previously described boot paths can be modified or aborted if the system detects the recovery is needed. Recovery is the process of reconstituting a system’s firmware that have been corrupted. Generally, firmware is present in non-volatile memory as blocks. The reasons for firmware corruption could be a errant hardware or software.
